@@ -2,7 +2,8 @@
 
 Follow 
 
-`FROM php:7.4.28-apache
+```docker
+FROM php:7.4.28-apache
 
 RUN groupadd -g 1000 www
 RUN useradd -u 1000 -ms /bin/bash -g www www
@@ -50,7 +51,7 @@ WORKDIR /usr/app/src
 USER www
 RUN composer update
 CMD [ "php", "./bin/IMUSocketServer.php" ]
-`
+```
 
 
 ---
