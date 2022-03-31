@@ -2,7 +2,7 @@
 
 Follow 
 
-```docker-compose
+```yml
 FROM php:7.4.28-apache
 
 RUN groupadd -g 1000 www
