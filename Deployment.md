@@ -7,7 +7,7 @@ This [Docker Image](https://hub.docker.com/repository/docker/carlkuhligk/securit
 * linux/arm/v7
 * linux/arm64
 
-Attention! MariaDB is supported by **amd64** and **arm64 ****only**.
+Attention! MariaDB is supported by **amd64** and **arm64 only**.
 
 Example composefile:
 
