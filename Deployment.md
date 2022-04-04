@@ -1,10 +1,15 @@
 # 1. Docker <img  align="right" height="50"  src="https://miro.medium.com/max/1400/1*JUOITpaBdlrMP9D__-K5Fw.png"  >
 
-[Docker Image](https://hub.docker.com/repository/docker/carlkuhligk/securitymotiontracker)
-Supports: 386, amd64, arm, arm64
+This [Docker Image](https://hub.docker.com/repository/docker/carlkuhligk/securitymotiontracker) Supports:
+* linux/386
+* linux/amd64
+* linux/arm/v5
+* linux/arm/v7
+* linux/arm64
+
 Attention! MariaDB is supported by **amd64** and **arm64 ****only**.
 
-Composefile:
+Example composefile:
 
 ```yml
 
@@ -74,7 +79,7 @@ volumes:
 
 ```
 
-Environment variables:
+Example environment variables:
 ```yml
 DB_ROOT="secret"
 DB_USER="securitymotiontracker"
