@@ -13,7 +13,7 @@ This [Docker Image](https://hub.docker.com/repository/docker/carlkuhligk/securit
 Attention! MariaDB is supported by **amd64** and **arm64 only**.
 
 
-Example:
+[Example](https://github.com/CarlKuhligk/Security-Motion-Tracker/blob/master/src/server/docker-compose.yml):
 
 ```yml
 version: '3.3'
@@ -133,3 +133,20 @@ ETHERNET_ADAPTER=ens1
 ```console
 docker-compose --env-file config.env up -d  
 ```
+
+# portainer.io <img  align="right" height="50"  src="https://www.portainer.io/hs-fs/hubfs/PortainerTM-blue-landscape-small-web-300px.png?width=300&name=PortainerTM-blue-landscape-small-web-300px.png">
+## Add a new Stack
+
+<img  align="center" height="300"  src="https://github.com/CarlKuhligk/Security-Motion-Tracker/blob/master/doc/Install%20with%20portainer.io/opera_mRsRzE7O4z.png">
+
+## Settings up the stack, using Git repository
+
+<img  align="center" height="800"  src="https://github.com/CarlKuhligk/Security-Motion-Tracker/blob/master/doc/Install%20with%20portainer.io/XREwUi18D8.png">
+
+## Import environment variables
+
+Donwload 'config.env' file [here](https://raw.githubusercontent.com/CarlKuhligk/Security-Motion-Tracker/master/src/server/config.env) for the next steps.
+
+<img  align="center" height="500"  src="https://github.com/CarlKuhligk/Security-Motion-Tracker/blob/master/doc/Install%20with%20portainer.io/rd0M1i85kf.png">
+
+
