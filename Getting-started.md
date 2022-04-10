@@ -12,102 +12,7 @@ This [Docker Image](https://hub.docker.com/repository/docker/carlkuhligk/securit
 
 Attention! MariaDB is supported by **amd64** and **arm64 only**.
 
-
-[Example](https://github.com/CarlKuhligk/Security-Motion-Tracker/blob/master/src/server/docker-compose.yml):
-
-```yml
-version: '3.3'
-#########################
-# SERVICE CONFIGURATION #
-#########################
-services:
-# M A R I A  D B #
-  mariadb:
-    image: mariadb:10.7
-    restart: unless-stopped
-    container_name: mariadb
-    environment:
-      - MARIADB_ROOT_PASSWORD=${DB_ROOT}
-      - MARIADB_USER=${DB_USER}
-      - MARIADB_PASSWORD=${DB_PASSWORD}
-      - MARIADB_DATABASE=security_motion_tracker
-      - TZ=Europe/Berlin
-    ports:
-    - 3306:3306
-    networks:
-      securitytracker_internal:
-          aliases:
-                  - mariadb
-    volumes:
-      - securitytracker-sql-data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
-      timeout: 20s
-      retries: 10
-  # P H P  M Y  A D M I N #
-  phpmyadmin:
-    image: phpmyadmin:5.1.3-apache
-    restart: unless-stopped
-    container_name: phpmyadmin
-    depends_on:
-      mariadb:
-        condition: service_healthy
-    
-    ports:
-      - 8888:80
-      
-    networks:
-      securitytracker_internal:
-
-    environment:
-      - PMA_HOST=mariadb
-# S E C U R I T Y T R A C K E R #
-  app:
-    image: carlkuhligk/securitymotiontracker:latest
-    container_name: securitytracker
-    restart: unless-stopped
-
-    ports:
-    # website
-      - 80:80
-    # websocket
-      - 8080:8080
-    networks:
-      securitytracker_public:
-          ipv4_address: ${SERVER_IP}
-      securitytracker_internal:
-    environment:
-      - MYSQL_HOST=mariadb
-      - MYSQL_USER=${DB_USER}
-      - MYSQL_PASSWORD=${DB_PASSWORD}
-      - TZ=Europe/Berlin
-
-#########################
-# NETWORK CONFIGURATION #
-#########################
-networks:
-    securitytracker_internal:
-        driver: bridge
-        
-    securitytracker_public:
-        driver: ipvlan
-        driver_opts:
-            parent: ${ETHERNET_ADAPTER}
-            ipvlan_mode: l2
-        ipam:
-            config:
-                - subnet: ${SUBNET}
-                  gateway: ${GATEWAY}
-
-#########################
-# STORAGE CONFIGURATION #
-#########################
-
-volumes:
-  securitytracker-sql-data:
-
-
-```
+[Example compose file](https://github.com/CarlKuhligk/Security-Motion-Tracker/blob/master/src/server/docker-compose.yml):
 
 ## Required environment variables
 * SERVER_IP
@@ -115,7 +20,7 @@ volumes:
 * GATEWAY
 * ETHERNET_ADAPTER
 
-Example environment file 'config.env':
+[Example environment file](https://github.com/CarlKuhligk/Security-Motion-Tracker/blob/master/src/server/config.env) 'config.env':
 ```yml
 DB_ROOT="secret"
 DB_USER="securitymotiontracker"
@@ -127,12 +32,12 @@ GATEWAY=192.168.0.1
 ETHERNET_ADAPTER=ens1
 ```
 
-
 ## Run the app
 
 ```console
 docker-compose --env-file config.env up -d  
 ```
+
 
 # portainer.io <img  align="right" height="50"  src="https://www.portainer.io/hs-fs/hubfs/PortainerTM-blue-landscape-small-web-300px.png?width=300&name=PortainerTM-blue-landscape-small-web-300px.png">
 ## Add a new Stack
