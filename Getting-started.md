@@ -109,7 +109,7 @@ volumes:
 
 ```
 
-Required environment variables:
+## Required environment variables
 * SERVER_IP
 * SUBNET
 * GATEWAY
