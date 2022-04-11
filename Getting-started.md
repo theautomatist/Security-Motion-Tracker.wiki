@@ -22,14 +22,16 @@ Attention! MariaDB is supported by **amd64** and **arm64 only**.
 
 [Example environment file](https://github.com/CarlKuhligk/Security-Motion-Tracker/blob/master/src/server/config.env) 'config.env':
 ```yml
-DB_ROOT="secret"
-DB_USER="securitymotiontracker"
-DB_PASSWORD="NGyOxz_.8jfzBp_E"
+# Required Network Settings
+SERVER_IP=192.168.212.9
+SUBNET=192.168.212.0/24
+GATEWAY=192.168.212.1
+ETHERNET_ADAPTER=ens18
 
-SERVER_IP=192.168.0.144
-SUBNET=192.168.0.0/24
-GATEWAY=192.168.0.1
-ETHERNET_ADAPTER=ens1
+# Database Settings
+DB_ROOT_PASSWORD="secret"
+DB_USER="securitymotiontracker"
+DB_USER_PASSWORD="NGyOxz_.8jfzBp_E"
 ```
 
 ## Run the app
